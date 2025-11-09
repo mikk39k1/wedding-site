@@ -24,11 +24,11 @@ const praktiskInfoItems = [
     description: (
       <p>
         Send venligst jeres svar senest 28.02.2026 til: <br /> <br /> Lise -{" "}
-        <a className="underline font-semibold text-base" href="tel:29165655">
+        <a className="underline font-semibold text-base" href="sms:29165655">
           29 16 56 55
         </a>{" "}
         eller Mikkel -{" "}
-        <a className="underline font-semibold text-base" href="tel:28404215">
+        <a className="underline font-semibold text-base" href="sms:28404215">
           28 40 42 15
         </a>
       </p>

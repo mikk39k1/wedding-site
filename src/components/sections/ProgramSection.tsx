@@ -25,7 +25,7 @@ const programItems: ProgramItem[] = [
     time: "15:30",
     title: "Hygge i haven",
     description:
-      "Vi byder på bryllupskage og snacks, og i haven står der hyggelige havespil klar til jer.",
+      "Vi byder på bryllupskage, bobler og snacks, og i haven står der hyggelige havespil klar til jer.",
   },
   {
     time: "18:00",

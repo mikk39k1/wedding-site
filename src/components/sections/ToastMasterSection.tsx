@@ -17,7 +17,7 @@ export function ToastMasterSection() {
 
           <p className="text-base text-gray-600">
             SMS til:{" "}
-            <a className="underline font-semibold text-base" href="tel:26181162">
+            <a className="underline font-semibold text-base" href="sms:26181162">
               26 18 11 62
             </a>
           </p>
