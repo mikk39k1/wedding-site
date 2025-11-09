@@ -5,16 +5,10 @@ export function LokationSection() {
       className="flex flex-col gap-6 bg-[#fffdfb] px-6 py-16 sm:px-10 md:px-16 lg:px-24"
     >
       <header>
-        <h2 className="text-4xl font-light tracking-wide text-gray-900 mb-4">Lokation</h2>
-        <p className="mt-2 text-base text-gray-600">
-          Festen finder sted i de smukkeste omgivelser i hjertet af Nordsjælland.
-        </p>
+        <h2 className="text-4xl font-light tracking-wide text-gray-900">Lokation</h2>
       </header>
       <div className="space-y-4 text-base text-gray-700">
-        <p>
-          Svendshedevej 8 <br />
-          7830 Vinderup
-        </p>
+        <p>Svendshedevej 8, 7830 Vinderup</p>
       </div>
       <div className="overflow-hidden rounded-xl border border-gray-200 shadow-sm">
         <iframe

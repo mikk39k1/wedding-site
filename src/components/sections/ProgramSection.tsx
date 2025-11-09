@@ -12,25 +12,20 @@ import {
 type ProgramItem = {
   time: string;
   title: string;
-  description: string;
+  description?: string;
 };
 
 const programItems: ProgramItem[] = [
   {
     time: "15:00",
-    title: "Ankomst",
-    description: "Vi byder jer velkommen med kolde bobler og lette snacks i haven.",
-  },
-  {
-    time: "15:15",
     title: "Vielse i haven",
-    description: "Ceremonien foregår under åben himmel ude i haven under åben himmel.",
+    description: "Ceremonien foregår ude i haven under åben himmel.",
   },
   {
     time: "15:30",
     title: "Hygge i haven",
     description:
-      "Der vil blive serveret bryllupskage, salte snacks og arrangeret havespil man kan hygge sig med i haven.",
+      "Vi byder på bryllupskage og snacks, og i haven står der hyggelige havespil klar til jer.",
   },
   {
     time: "18:00",
@@ -39,9 +34,14 @@ const programItems: ProgramItem[] = [
   },
   {
     time: "23:00",
-    title: "Fest & ballade",
+    title: "Brudevals & fest",
     description:
-      "Der vil blive rykket en smule rundt på borde og derefter bliver dansegulvet varmt. Vi håber i kridter danseskoene og danser til langt ud på natten, sammen med os.",
+      "Vi starter dansegulvet op med brudevals, og herefter fortsætter vi alle med at danse til den lyse morgen.",
+  },
+  {
+    time: "00:30",
+    title: "Natmad",
+    description: "Vi serverer natmad og derefter fortsætter festen.",
   },
 ];
 
@@ -56,14 +56,19 @@ function ProgramStep({ item, index, total, progress }: ProgramStepProps) {
   const start = index / total;
   const end = (index + 1) / total;
   const isLast = index === total - 1;
+  const isFirst = index === 0;
 
   const opacity = isLast
     ? useTransform(progress, [start, Math.min(start + 0.12, 0.999), 1], [0, 1, 1])
-    : useTransform(progress, [start, start + 0.12, end - 0.18, end], [0, 1, 1, 0]);
+    : isFirst
+      ? useTransform(progress, [0, Math.min(end - 0.2, 0.2), end - 0.12, end], [1, 1, 1, 0])
+      : useTransform(progress, [start, start + 0.12, end - 0.18, end], [0, 1, 1, 0]);
 
   const translateY = isLast
     ? useTransform(progress, [start, 1], [60, 0])
-    : useTransform(progress, [start, end], [60, -60]);
+    : isFirst
+      ? useTransform(progress, [0, end], [0, -60])
+      : useTransform(progress, [start, end], [60, -60]);
 
   return (
     <motion.article
@@ -175,14 +180,10 @@ export function ProgramSection() {
       className="relative flex flex-col gap-10 px-6 pb-12 pt-12 sm:px-8 md:px-16 lg:px-28"
     >
       <header className="max-w-xl">
-        <h2 className="mt-4 text-4xl tracking-wide text-gray-900 font-light mb-4">Program</h2>
-        <p className="mt-3 text-base text-gray-600 sm:text-base">
-          Scroll roligt gennem programmet – hvert højdepunkt foldes ud midt på skærmen, inden du
-          bevæger dig videre til den næste oplevelse.
-        </p>
+        <h2 className="mt-4 text-4xl tracking-wide text-gray-900 font-light">Program</h2>
       </header>
 
-      <div className="relative mt-2">
+      <div className="relative">
         <div
           ref={scrollContainerRef}
           className="relative"

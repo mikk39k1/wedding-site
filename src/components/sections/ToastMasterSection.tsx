@@ -4,23 +4,23 @@ export function ToastMasterSection() {
       <header>
         <h2 className="text-4xl tracking-wide text-gray-900 font-light mb-4">Toastmaster</h2>
         <p className="mt-2 text-gray-600 text-base">
-          Vores toastmaster koordinerer taler, indslag og sørger for, at alle får ordet.
+          Vores toastmaster holder styr på taler og indslag, så alle som ønsker det får ordet.
         </p>
       </header>
       <div className="space-y-4 text-sm text-gray-700">
         <p className="text-base">
-          Har du lyst til at holde tale, lave et indslag eller blot vil sikre dig, at du får tid i
-          programmet, så ræk ud til vores toastmaster.
+          Vil du sige et par ord eller planlægger du et indslag, så tag endelig kontakt, så lægger
+          vi det ind i programmet.
         </p>
         <div className="flex flex-col rounded-lg border border-gray-200 bg-white/70 p-4 gap-y-2 mt-6">
           <p className="text-base font-semibold text-gray-900">Casper von Düring Lind</p>
-          <a href="mailto:casperemail@gmail.com" className="text-base text-gray-600 ">
-            <span className="text-base">Email:</span>{" "}
-            <span className="underline hover:cursor-pointer hover:text-gray-900 text-base">
-              casperemail@gmail.com
-            </span>
-          </a>
-          <p className="text-base text-gray-600">Telefon: 26 18 11 62</p>
+
+          <p className="text-base text-gray-600">
+            SMS til:{" "}
+            <a className="underline font-semibold text-base" href="tel:26181162">
+              26 18 11 62
+            </a>
+          </p>
         </div>
       </div>
     </section>
